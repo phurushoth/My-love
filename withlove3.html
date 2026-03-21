@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>With Love</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,24 +11,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 
     <style>
-        body {
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
             background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
             min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            font-family: "Dancing Script", cursive;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: "Dancing Script", cursive;
-            overflow: hidden;
+            padding: 40px 20px;
+            position: relative;
         }
 
-        /* Container */
+        /* Container - centered with proper top and bottom spacing */
         .container {
             text-align: center;
             max-width: 750px;
-            padding: 30px;
+            width: 100%;
+            margin: 20px auto;
             position: relative;
             z-index: 2;
+            overflow: visible;
         }
 
         /* Glass Box */
@@ -42,21 +52,34 @@
             animation: fadeUp 2s ease forwards;
             opacity: 0;
             transform: translateY(40px);
+            margin-bottom: 35px;
         }
 
-        /* Tamil Text */
+        /* Tamil Text - restored original alignment exactly as provided */
         .tamil {
             color: rgb(0, 0, 0);
             font-size: 15px;
             line-height: 1.9;
+            text-align: left;
+            word-break: break-word;
+            white-space: normal;
+            font-family: "Dancing Script", cursive;
         }
 
-        /* Professional Button */
+        /* Professional Button - fully visible and clickable */
         .arrow-btn {
-            margin-top: 35px;
+            margin-top: 5px;
+            margin-bottom: 10px;
             opacity: 0;
             animation: buttonFadeIn 1.2s ease forwards;
             animation-delay: 0.9s;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            pointer-events: auto;
+            position: relative;
+            z-index: 10;
         }
 
         @keyframes buttonFadeIn {
@@ -73,20 +96,24 @@
 
         .arrow-btn a {
             display: inline-block;
-            font-size: 26px;
+            font-size: 28px;
             color: #ffffff;
             text-decoration: none;
             transition: all 0.3s ease;
             background: linear-gradient(135deg, #ff7eb3, #ff4d8c);
-            padding: 12px 48px;
-            border-radius: 40px;
-            box-shadow: 0 8px 22px rgba(255, 75, 140, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            font-weight: 500;
+            padding: 14px 56px;
+            border-radius: 60px;
+            box-shadow: 0 10px 28px rgba(255, 75, 140, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            font-weight: 600;
             letter-spacing: 2px;
             text-transform: uppercase;
             font-family: 'Dancing Script', cursive;
             backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-width: 140px;
+            text-align: center;
         }
 
         .arrow-btn a:hover {
@@ -109,10 +136,13 @@
             }
         }
 
-        /* Hearts */
+        /* Hearts Container - floating behind but doesn't block scrolling */
         .hearts {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             overflow: hidden;
             z-index: 1;
@@ -123,6 +153,8 @@
             top: -10%;
             opacity: 0;
             animation: fall linear infinite;
+            pointer-events: none;
+            user-select: none;
         }
 
         @keyframes fall {
@@ -132,7 +164,7 @@
             }
 
             10% {
-                opacity: 1;
+                opacity: 0.7;
             }
 
             100% {
@@ -141,20 +173,98 @@
             }
         }
 
-        /* Mobile */
+        /* Mobile Optimization - perfect centering with gaps */
         @media (max-width: 600px) {
+            body {
+                padding: 30px 16px;
+                align-items: center;
+            }
+            
+            .container {
+                margin: 0 auto;
+                padding: 0;
+            }
+            
+            .tamil {
+                font-size: 15px;
+                line-height: 1.85;
+            }
+
+            .glass {
+                padding: 28px 20px;
+                margin-bottom: 30px;
+            }
+
+            .arrow-btn {
+                margin-top: 5px;
+                margin-bottom: 15px;
+            }
+            
+            .arrow-btn a {
+                font-size: 28px;
+                padding: 12px 48px;
+                min-width: 130px;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* Extra small devices - maintain spacing */
+        @media (max-width: 480px) {
+            body {
+                padding: 25px 14px;
+            }
+            
             .tamil {
                 font-size: 14px;
                 line-height: 1.8;
             }
-
+            
             .glass {
-                padding: 25px;
+                padding: 24px 16px;
+                margin-bottom: 28px;
             }
-
+            
             .arrow-btn a {
-                font-size: 22px;
-                padding: 10px 38px;
+                font-size: 26px;
+                padding: 10px 40px;
+            }
+        }
+        
+        /* For taller screens, maintain balanced top/bottom spacing */
+        @media (min-height: 800px) {
+            body {
+                padding: 60px 20px;
+            }
+            
+            .glass {
+                margin-bottom: 45px;
+            }
+        }
+        
+        /* Ensure no overflow clipping and smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Fix for any potential touch issues */
+        .arrow-btn a {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Additional spacing for very short screens to keep button accessible */
+        @media (max-height: 700px) {
+            body {
+                padding: 20px 16px;
+            }
+            
+            .glass {
+                padding: 20px 16px;
+                margin-bottom: 20px;
+            }
+            
+            .arrow-btn {
+                margin-bottom: 10px;
             }
         }
     </style>
@@ -163,52 +273,62 @@
 <body>
 
     <div class="container">
-
         <div class="glass">
+            
             <div class="tamil">
-                வெண்ணெய் வண்ணம் உடையவள்... <br>
-                Bun ஐ மொத்தமாக பிச்சி போட்டு செய்யப்பட்டவள்...<br> <br>
-                குழந்தையின் கால்களை திருடி அணிந்து கொண்டாய்.... <br>
-
-                தங்க நிறத்தில் ஆடை அணிந்து கொண்டு குழந்தை போல் நடந்து வந்தாய்.... <br> <br>
-
-                வானம் பூமிக்கு இறங்கியது போல ஒரு நிமிடம் வியப்புடன் பார்த்தேன்.... <br> <br>
-
-                கடல் எப்படி நான்கு திசையிலும் நிலப்பகுதியை முற்றிலும் சூழ்ந்து இருக்கிறதோ, <br> <br>
-
-                அதேபோல் , <br> <br>
-
-                உன் மேனி என்னை முற்றிலும் சூழ்ந்து மூழ்கடித்தது.... <br> <br>
-
-                கடலளவு அழகால் என்னை மூழ்கடித்தாய்... <br> <br>
-
-                வெண்ணெய் போன்ற நிறத்தால் என்னை உருக வைத்தாய்.... <br>
+                <center>
+                வெண்ணைப் வண்ணம்  
+                உடையவள்... <br><br>
+                Bun ஐ மொத்தமாக பிச்சி போட்டு செய்யப்பட்டவள்...<br><br>
+                குழந்தையின் கால்களை திருடி அணிந்து கொண்டாய்...<br>
+                தங்க நிறத்தில் ஆடை அணிந்து கொண்டு குழந்தை போல் நடந்து வந்தாய்...<br><br>
+                வானம் பூமிக்கு இறங்கியது போல ஒரு நிமிடம் வியப்புடன் பார்த்தேன்...<br><br>
+                கடல் எப்படி நான்கு திசையிலும் நிலப்பகுதியை முற்றிலும் குழந்து இருக்கிறதோ.<br><br>
+                அதேபோல்,<br><br>
+                உன் மேனி என்னை முற்றிலும் குழந்து மூழ்கடித்தது...<br><br>
+                கடலளவு அழகால் என்னை மூழ்கடித்தாய்...<br><br>
+                வெண்ணைப் போன்ற நிறத்தால் என்னை உருகைவத்தாய்...<br>
+                </center>
+              
             </div>
         </div>
 
-        <!-- Professional Button Below Box -->
+        <!-- Professional Button Below Box - fully visible & clickable -->
         <div class="arrow-btn">
-            <a href="foryou.html">❤️</a>
+            <a href="foryou.html" aria-label="Continue to next page">❤️</a>
         </div>
-
     </div>
 
     <div class="hearts"></div>
 
     <script>
-        const heartsContainer = document.querySelector('.hearts');
-
-        for (let i = 0; i < 35; i++) {
-            const heart = document.createElement('img');
-            heart.src = "images/heart.png";
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (6 + Math.random() * 6) + "s";
-            heart.style.animationDelay = Math.random() * 6 + "s";
-            heart.style.width = (12 + Math.random() * 12) + "px";
-            heartsContainer.appendChild(heart);
-        }
+        (function() {
+            const heartsContainer = document.querySelector('.hearts');
+            if (!heartsContainer) return;
+            
+            // Clear any existing content to avoid duplication
+            heartsContainer.innerHTML = '';
+            
+            // Create floating hearts
+            const heartCount = 45;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('img');
+                // Use beautiful SVG hearts
+                const svgHeart = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff69b4'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E";
+                heart.src = svgHeart;
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (5 + Math.random() * 8) + "s";
+                heart.style.animationDelay = Math.random() * 8 + "s";
+                const size = 14 + Math.random() * 20;
+                heart.style.width = size + "px";
+                heart.style.height = "auto";
+                heart.style.opacity = "0.65";
+                heart.style.filter = "drop-shadow(0 0 2px rgba(255,200,230,0.6))";
+                heartsContainer.appendChild(heart);
+            }
+        })();
     </script>
-
 </body>
 
 </html>
