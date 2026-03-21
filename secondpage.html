@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Are My Goddess</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="glass">
+        <h2>
+            <span class="line line1">You  Are  My <span class="goddess"> Goddess…!</span></span>
+            <span class="line line3">Everyone  in  This  World  May  Love  You,</span>
+            <span class="line line4">
+                But  My  Love  for  you  is  Always be  
+                <span class="unique">Unique</span>..!
+            </span>
+        </h2>
+    </div>
+
+    <div class="button">
+        <a href="thirdpage.html">
+            <button>Go</button>
+        </a>
+    </div>
+
+</div>
+
+<!-- Hearts -->
+<div class="hearts"></div>
+
+<style>
+
+body{
+    margin: 0;
+     background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Dancing Script", cursive;
+    overflow: hidden;
+}
+
+/* Keep content above hearts */
+.container{
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Glass Box */
+.glass{
+    padding: 50px 70px;
+    border-radius: 20px;
+    background: rgba(255, 192, 203, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+}
+/* Text */
+h2{
+    font-weight: 800;
+    font-size: 30px;
+    margin: 0;
+    color: #0d0c0b;
+    text-shadow: 0 0 15px rgba(255,182,193,0.6);
+}
+
+/* Line animation */
+.line{
+    opacity: 0;
+    display: block;
+    transform: translateY(30px);
+    animation: reveal 1.5s ease forwards;
+    margin-bottom: 6px;
+}
+
+.line1{ animation-delay: 0.5s; }
+.line3{ animation-delay: 2s; }
+.line4{ animation-delay: 3.5s; }
+.goddess{
+    color: #ff69b4q;
+}
+
+@keyframes reveal{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Unique word animation */
+.unique{
+    display: inline-block;
+    animation: uniqueGlow 1.5s ease 5s forwards;
+}
+
+@keyframes uniqueGlow{
+    0%{ transform: scale(1); }
+    50%{
+        transform: scale(1.3);
+        color: #ff69b4;
+        text-shadow: 0 0 25px #ff69b4;
+    }
+    100%{
+        transform: scale(1);
+        color: #ff69b4;
+        text-shadow: 0 0 12px #ff69b4;
+    }
+}
+
+/* Button */
+.button{
+    margin-top: 40px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: buttonReveal 1.5s ease forwards;
+    animation-delay: 5s;
+}
+
+button{
+    padding: 10px 25px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: "Dancing Script", cursive;
+    font-size: 20px;
+}
+
+@keyframes buttonReveal{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hearts Background */
+.hearts{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hearts img{
+    position: absolute;
+    top: -30%;
+    opacity: 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10%{
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px){
+    .glass{
+        padding: 25px 20px;
+    }
+    h2{
+        font-size: 18px;
+    }
+}
+
+</style>
+
+<script>
+
+const heartsContainer = document.querySelector('.hearts');
+
+for (let i = 0; i < 30; i++) {
+
+    const heart = document.createElement('img');
+    heart.src = "images/heart.png";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    heart.style.width = (15 + Math.random() * 15) + "px";
+
+    heartsContainer.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>

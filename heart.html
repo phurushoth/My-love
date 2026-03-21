@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Heart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin: 0;
+        background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Dancing Script", cursive;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Container */
+.container{
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Glass Box */
+.glass{
+    padding: 35px 40px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+   border: 1px solid rgba(243, 233, 33, 0.997);
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+}
+
+/* Typing Text */
+.typing{
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+    line-height: 1.6;
+    min-height: 120px;
+    font-family: 800;
+}
+
+/* Button */
+.button{
+    margin-top: 25px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s ease;
+}
+
+.button.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.button a{
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #ff4fa3;
+    color: rgb(8, 7, 7);
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.button a:hover{
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff69b4;
+}
+
+/* Hearts */
+.hearts{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+    
+}
+
+.hearts img{
+    position: absolute;
+    top: -30%;
+    opacity: 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{ transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%{ opacity: 1; }
+    100%{ transform: translateY(120vh) rotate(360deg); opacity: 0; }
+}
+.special{
+    color: #8e569f;   /* soft romantic pink */
+}
+
+
+/* Mobile */
+@media (max-width: 600px){
+    .typing{
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="glass">
+        <div class="typing" id="typingText"></div>
+
+        <div class="button" id="continueBtn">
+            <a href="withlove.html">Go</a>
+        </div>
+    </div>
+
+</div>
+
+<div class="hearts"></div>
+
+<script>
+
+const firstLine = "My heart has lots of feelings for you, but I cannot express them all in words.\n";
+const secondLine = "Come, hold my hand and listen to this…";
+
+const typingElement = document.getElementById("typingText");
+const button = document.getElementById("continueBtn");
+
+let index = 0;
+let currentText = firstLine;
+let speed = 55;
+
+function typeSmooth() {
+
+    if (index < currentText.length) {
+
+        if (currentText.charAt(index) === "\n") {
+            typingElement.innerHTML += "<br>";
+        } else {
+
+            // If typing second line, wrap in colored span
+            if (currentText === secondLine) {
+                typingElement.innerHTML += `<span class="special">${currentText.charAt(index)}</span>`;
+            } else {
+                typingElement.innerHTML += currentText.charAt(index);
+            }
+
+        }
+
+        index++;
+        setTimeout(typeSmooth, speed);
+
+    } else {
+
+        if (currentText === firstLine) {
+
+            setTimeout(() => {
+                currentText = secondLine;
+                index = 0;
+                speed = 75;   // slower romantic typing
+                typeSmooth();
+            }, 600);
+
+        } else {
+            button.classList.add("show");
+        }
+    }
+}
+
+typeSmooth();
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Her</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+    font-family:"Dancing Script", cursive;
+    text-align:center;
+    padding:20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Desktop background image */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('images/krishnanradha.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.25; /* ⚠️ fixed (2 → 0.25) */
+    z-index: 0;
+}
+
+/* REMOVE background image in mobile */
+@media (max-width: 768px) {
+    body::before {
+        background-image: none !important;
+        opacity: 0;
+    }
+}
+
+/* 🔥 HEART CANVAS */
+.heart-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -20px;
+    color: #ff69b4;
+    font-size: 16px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* Main Content */
+.main-content {
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    z-index: 2;
+}
+.mrs{
+    color: #ff39b0;
+}
+
+.main-content.visible {
+    opacity: 1;
+}
+
+/* Love Text */
+.love-text {
+    font-size: 27px;
+    color: #e02525;
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px #ff69b4, 0 0 12px #ff69b4;
+}
+
+/* Image */
+.me-image{
+    width: 380px;
+    max-width: 92%;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 35px rgba(255,105,180,0.25);
+    margin: 0 auto;
+    position: relative;
+}
+
+.me-image img{
+    width:100%;
+    display:block;
+}
+
+/* Overlay */
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom,
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.4),
+        rgba(0,0,0,0.6));
+}
+
+/* Text */
+.text-layer{
+    position:absolute;
+    inset:0;
+    padding:15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:10px;
+    color:#989090;
+    opacity:0.9;
+    animation:fadeIn 6s ease forwards 5s;
+    font-size: 15px;
+}
+
+/* Buttons */
+.buttons-section {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 8px 22px;
+    border: none;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.btn-yes {
+    background: #ff1493;
+    color: rgb(255, 204, 1);
+}
+
+.btn-no {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+.life{
+    color: #ffef08;
+    font-family: 'Courier New', Courier, monospace;
+}
+/* Message */
+.message-box {
+    margin-top: 8px;
+    font-size: 16px;
+    color: #ffb6f9;
+}
+
+/* Start Overlay */
+.start-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index: 1000;
+    cursor:pointer;
+}
+
+.start-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.6s;
+}
+
+.start-text {
+    font-size: 20px;
+    color: white;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ❤️ HEART LAYER -->
+<div class="heart-container" id="heartContainer"></div>
+
+<div id="startOverlay" class="start-overlay">
+    <div class="start-text">💕 Touch Anywhere 💕</div>
+</div>
+
+<div class="main-content" id="mainContent">
+
+    <div class="love-text">Love Of My Life..!</div>
+
+    <div class="me-image">
+        <img src="images/me.jpeg">
+
+        <div class="overlay"></div>
+
+        <div class="text-layer">
+            <div>
+                <br><br>
+                உன் சிரிப்பிற்கும்... <br> உன் சுதந்திரத்திற்கும்... <br> உன் ஆசைகளுக்கும்...<br><br>
+                என்றும் நான் பிழையாகவோ, தடையாகவோ இருக்கமாட்டேன்...<br><br>
+
+                என் உயிரைவிட மேலான உன்னை<br>
+                அன்போடு அணைத்துக் காத்திடுவேன்... <br><br>
+                என் கண்மணியே...<br>
+                நான் கஷ்டத்தில் இருக்கும் போது என் கண்ணீரையும்...<br> <br>
+                நான் சந்தோஷத்தில் இருக்கும் போது என் புன்னகையையும்...<br>
+                உன்னிடமே பகிர விரும்புகிறேன்...❤️ <br><br>
+            </div>
+
+            <div>
+                <span class="life">
+                      Shall We Hold Our Hands<br>
+                And Walk Together To The End Of The Life..? <br><br>
+                <div style="color:#fffeff;">
+                Will You Be <span class="mrs">Mrs.</span>Phushoth? <br> <br>
+            </div>
+                </span>
+              
+            </div>
+            
+
+            
+
+            <div class="buttons-section">
+                <button class="btn btn-yes" onclick="showResponse()">Yes 💖</button>
+                <button class="btn btn-no" onclick="window.location.href='no.html'">No</button>
+            </div>
+
+            <div id="messageBox" class="message-box"></div>
+
+        </div>
+    </div>
+
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="audio/softmusic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const audio = document.getElementById('bgMusic');
+const overlay = document.getElementById('startOverlay');
+const content = document.getElementById('mainContent');
+const heartContainer = document.getElementById('heartContainer');
+
+audio.volume = 0.3;
+
+overlay.addEventListener('click', () => {
+    audio.play().catch(()=>{});
+    overlay.classList.add('fade-out');
+    setTimeout(() => {
+        content.classList.add('visible');
+    }, 200);
+});
+
+/* ❤️ Falling Hearts Generator */
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'falling-heart';
+    heart.innerHTML = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 10 + 12) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+
+    heartContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+/* Start hearts */
+setInterval(createHeart, 400);
+
+function showResponse() {
+    document.getElementById('messageBox').innerHTML =
+    "You've made my world complete ❤️";
+}
+
+</script>
+
+</body>
+</html>

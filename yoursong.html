@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Song</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+    font-family:"Dancing Script", cursive;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Main Wrapper */
+.wrapper{
+    width:100%;
+    max-width:850px;
+    padding:40px 30px;
+    box-sizing:border-box;
+}
+
+/* Heading */
+.heading{
+    margin-bottom:25px;
+    line-height:1.4;
+}
+
+.heading .highlight{
+    display:block;
+    font-size:34px;
+    color:#ff69b4;
+    margin-bottom:8px;
+}
+
+.heading .sub{
+    font-size:20px;
+    color:#010101;
+}
+
+/* Video Frame */
+.video-frame{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding:15px;
+    border-radius:20px;
+    box-shadow: 0 8px 40px rgba(255,105,180,0.3);
+}
+
+/* IMPORTANT — prevents weird crop */
+video{
+    width:100%;
+    height:auto;
+    max-height:55vh;
+    border-radius:15px;
+    object-fit:contain;
+}
+
+/* Button */
+.button{
+    margin-top:25px;
+}
+
+.button a{
+    display:inline-block;
+    padding:12px 32px;
+    background:#ff69b4;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:22px;
+    transition:0.3s;
+}
+
+.button a:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 20px #ff69b4;
+}
+
+/* Mobile Fix */
+@media(max-width:768px){
+    body{
+        overflow:auto;
+        height:auto;
+        padding:40px 0;
+    }
+
+    video{
+        max-height:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="heading">
+        <span class="highlight">Lyrics...Speaks !!</span>
+        <div class="sub">
+    This is...This is..My Exact Feeling For You...😩Just Feel It.   .!! 
+        </div>
+    </div>
+
+    <div class="video-frame">
+        <video controls>
+            <source src="video/collagevideo.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="button">
+        <a href="ennavale.html">Go</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin: 0;
+    background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Dancing Script", cursive;
+    overflow: hidden;
+}
+
+.container{
+    text-align: center;
+    max-width: 750px;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* English – now with intro zoom+ fade, then hidden */
+.english {
+    position: relative;
+    width: 100%;
+}
+
+.english span{
+    display: block;
+    color: #361a2b;
+    font-size: 22px;
+    padding-top: 50%;
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: scale(0.8);           /* start small for zoom effect */
+    animation: introZoomFade 3.3s ease forwards;
+    animation-delay: 0.1s;           /* brief pause before starting */
+}
+
+/* Zoom + fade in, then fade out + stay hidden */
+@keyframes introZoomFade {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    20% {
+        opacity: 1;
+        transform: scale(1.1);       /* slight overshoot */
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1);          /* settle at normal size */
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1);          
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.9);        /* fade out with tiny shrink, stays hidden */
+        display: none;                 /* assist hiding, but opacity 0 is enough */
+        visibility: hidden;            /* ensure it doesn't block clicks */
+    }
+}
+
+/* Glass panel and Tamil content start hidden, then appear after English fades */
+.glass {
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(243, 233, 33, 0.997);
+    box-shadow: 0 8px 40px rgba(255, 105, 180, 0.3);
+    
+    opacity: 0;
+    animation: fadeInContent 1.5s ease forwards;
+    animation-delay: 3.2s;            /* starts after English finishes (2.5s + 0.5s offset) */
+}
+
+/* Tamil lines individually animated (already delayed, now further offset by container delay) */
+.tamil span{
+    display: block;
+    color: rgb(104, 69, 114);
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeLine 1.5s ease forwards;
+}
+
+/* These delays are now relative to container animation start (which begins at 3.2s) */
+.t1{ animation-delay: 0.5s; }    /* appears ~3.7s overall */
+.t2{ animation-delay: 2.5s; }    /* ~5.7s */
+.t3{ animation-delay: 4.5s; }    /* ~7.7s */
+.t4{ animation-delay: 6.5s; }    /* ~9.7s */
+
+/* Button container – also hidden initially, appears with glass */
+.arrow-btn{
+    margin-top: 35px;
+    opacity: 0;
+    animation: fadeInContent 1.5s ease forwards;
+    animation-delay: 3.2s;           /* sync with glass */
+}
+
+.arrow-btn a{
+    display: inline-block;
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    transition: 0.s;
+    background: linear-gradient(135deg, #ff69b4, #b94b8c);
+    padding: 12px 35px;
+    border-radius: 60px;
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-weight: bold;
+    line-height: 1;
+}
+
+.arrow-btn a:hover{
+    transform: translateX(8px) scale(1.02);
+    background: linear-gradient(135deg, #ff7ec4, #d45fa0);
+    box-shadow: 0 12px 30px #ff69b4;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Shared fade-in for content after intro */
+@keyframes fadeInContent {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Line animation (used by Tamil) */
+@keyframes fadeLine{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hearts */
+.hearts{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hearts img{
+    position: absolute;
+    top: -10%;
+    opacity: 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10%{
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px){
+    .english span{
+        font-size: 19px;
+        padding-top: 50%;
+    }
+    .tamil span{
+        font-size: 11px;
+    }
+    .arrow-btn a{
+        font-size: 30px;
+        padding: 12px 32px;
+    }
+    
+}
+
+/* Ensure English text is not clickable and fully hidden after animation */
+.english span {
+    animation-fill-mode: forwards;  /* retain opacity:0 at end */
+    pointer-events: none;           /* avoid any interaction */
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="english">
+        <span>Feel This All...</span>
+    </div>
+
+    <div class="glass">
+        <div class="tamil">
+            <span class="t1">ஒன்றா.. இரண்டா.. உன்னைப் பற்றி கவிதையில் சொல்வதற்கு...</span>
+            <span class="t2">ஒரு கட்டுரை எழுதினாலும் பத்தாது.</span>
+            <span class="t3">அந்த அளவிற்கு தலைமுடி முதல் பாதம் வரை உன் *உச்சபட்ச* அழகை திகட்ட திகட்ட ரசித்து உன்னில் மயங்கி மூழ்கினேன்... <br> <br>
+</span>
+            <span class="t4">ஆமாம்... *இன்னும் அந்த மயக்கம் தெலியவில்லை...*</span> <br> 
+            <span class="t4">இந்த மயக்கம் என் வாழ்நாள் முழுவதும் வேண்டுமென்ற ஆசையோடும்..</span>
+            <span class="t4">கிடைக்கும் என்ற நம்பிக்கையோடும்...</span>
+            <span class="t4"> உனக்காக காத்திருக்கிறேன்...❤️</span> <br>
+            <span class="t1">என் கடைசி மூச்சு வரை,</span>
+            <span class="t2">உன் நீண்ட கூந்தலின் வாசம் என் மூச்சோடு கலந்து இருக்க வேண்டும்...❤️</span> <br>
+            <span class="t3">அது என் முகத்தை மெதுவாக முத்தமிட்டு போகும் அந்த உணர்வை</span>
+            <span class="t4">என்றும் உணர வேண்டும்...❤️</span>
+        </div>
+    </div>
+
+
+
+    <div class="arrow-btn">
+        <a href="yoursong.html">Go</a>
+    </div>
+
+</div>
+
+<div class="hearts"></div>
+
+<script>
+const heartsContainer = document.querySelector('.hearts');
+
+for (let i = 0; i < 35; i++) {
+    const heart = document.createElement('img');
+    heart.src = "images/heart.png";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+    heart.style.animationDelay = Math.random() * 6 + "s";
+    heart.style.width = (15 + Math.random() * 15) + "px";
+    heartsContainer.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>

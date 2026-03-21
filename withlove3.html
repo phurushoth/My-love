@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>With Love</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Dancing Script", cursive;
+            overflow: hidden;
+        }
+
+        /* Container */
+        .container {
+            text-align: center;
+            max-width: 750px;
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glass Box */
+        .glass {
+            padding: 45px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 40px rgba(255, 105, 180, 0.3);
+            animation: fadeUp 2s ease forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        /* Tamil Text */
+        .tamil {
+            color: rgb(0, 0, 0);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* Professional Button */
+        .arrow-btn {
+            margin-top: 35px;
+            opacity: 0;
+            animation: buttonFadeIn 1.2s ease forwards;
+            animation-delay: 0.9s;
+        }
+
+        @keyframes buttonFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .arrow-btn a {
+            display: inline-block;
+            font-size: 26px;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ff7eb3, #ff4d8c);
+            padding: 12px 48px;
+            border-radius: 40px;
+            box-shadow: 0 8px 22px rgba(255, 75, 140, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Dancing Script', cursive;
+            backdrop-filter: blur(4px);
+        }
+
+        .arrow-btn a:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, #ff8ec3, #ff63a2);
+            box-shadow: 0 16px 30px rgba(255, 20, 147, 0.7);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .arrow-btn a:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 15px #ff69b4;
+        }
+
+        /* Fade Animation */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hearts */
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hearts img {
+            position: absolute;
+            top: -10%;
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .tamil {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .glass {
+                padding: 25px;
+            }
+
+            .arrow-btn a {
+                font-size: 22px;
+                padding: 10px 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="glass">
+            <div class="tamil">
+                வெண்ணெய் வண்ணம் உடையவள்... <br>
+                Bun ஐ மொத்தமாக பிச்சி போட்டு செய்யப்பட்டவள்...<br> <br>
+                குழந்தையின் கால்களை திருடி அணிந்து கொண்டாய்.... <br>
+
+                தங்க நிறத்தில் ஆடை அணிந்து கொண்டு குழந்தை போல் நடந்து வந்தாய்.... <br> <br>
+
+                வானம் பூமிக்கு இறங்கியது போல ஒரு நிமிடம் வியப்புடன் பார்த்தேன்.... <br> <br>
+
+                கடல் எப்படி நான்கு திசையிலும் நிலப்பகுதியை முற்றிலும் சூழ்ந்து இருக்கிறதோ, <br> <br>
+
+                அதேபோல் , <br> <br>
+
+                உன் மேனி என்னை முற்றிலும் சூழ்ந்து மூழ்கடித்தது.... <br> <br>
+
+                கடலளவு அழகால் என்னை மூழ்கடித்தாய்... <br> <br>
+
+                வெண்ணெய் போன்ற நிறத்தால் என்னை உருக வைத்தாய்.... <br>
+            </div>
+        </div>
+
+        <!-- Professional Button Below Box -->
+        <div class="arrow-btn">
+            <a href="foryou.html">❤️</a>
+        </div>
+
+    </div>
+
+    <div class="hearts"></div>
+
+    <script>
+        const heartsContainer = document.querySelector('.hearts');
+
+        for (let i = 0; i < 35; i++) {
+            const heart = document.createElement('img');
+            heart.src = "images/heart.png";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+            heart.style.animationDelay = Math.random() * 6 + "s";
+            heart.style.width = (12 + Math.random() * 12) + "px";
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+
+</body>
+
+</html>

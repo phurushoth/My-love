@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From My Heart</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="glass fadeGlass">
+    <h2 class="fadeText">
+        From my heart, I want to share some feelings to you... Listen patiently...
+    </h2>
+</div>
+
+<div class="button">
+    <a href="feelings.html" class="fadeButton">Go</a>
+</div>
+
+</div>
+
+<!-- Hearts -->
+
+<div class="hearts"></div>
+
+<style>
+
+body{
+    margin: 0;
+    background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Dancing Script", cursive;
+    overflow: hidden;
+}
+
+/* Container */
+.container{
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    width: 50%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Glass Box */
+.glass{
+    padding: 25px 40px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(243, 233, 33, 0.997);
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.4);
+}
+
+/* Glass Animation */
+.fadeGlass{
+    opacity: 0;
+    transform: translateY(40px);
+    animation: glassReveal 1.8s ease forwards;
+}
+
+@keyframes glassReveal{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Text */
+h2{
+    font-weight: 800;
+    font-size: clamp(28px, 5vw, 50px); /* Bigger + responsive */
+    margin: 0;
+    color: rgb(8, 7, 7);
+    text-shadow: 0 0 20px rgba(255, 182, 193, 0.8);
+    line-height: 1.4;
+}
+
+/* Text Animation */
+.fadeText{
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 1.2s;
+}
+
+@keyframes fadeUp{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button */
+.button{
+    margin-top: 40px;
+}
+
+.button a{
+    display: inline-block;
+    padding: 15px 32px;
+    background-color: #ff4fa3;
+    color: white;
+    text-decoration: none;
+    border-radius: 14px;
+    font-size: 20px;
+    font-family: "Dancing Script", cursive;
+    transition: 0.3s;
+}
+
+.button a:hover{
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff69b4;
+}
+
+/* Button Animation */
+.fadeButton{
+    opacity: 0;
+    transform: translateY(20px);
+    animation: buttonFade 1.5s ease forwards;
+    animation-delay: 2.5s;
+}
+
+@keyframes buttonFade{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hearts Background */
+.hearts{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hearts img{
+    position: absolute;
+    top: -10%;
+    opacity: 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10%{
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px){
+    .container{
+        width: 90%;
+    }
+
+    .glass{
+        padding: 20px 15px;
+    }
+
+    h2{
+        font-size: 26px;
+    }
+}
+
+</style>
+
+<script>
+
+const heartsContainer = document.querySelector('.hearts');
+
+for (let i = 0; i < 30; i++) {
+
+    const heart = document.createElement('img');
+    heart.src = "images/heart.png";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.animationDelay = Math.random() * 5 + "s";
+    heart.style.width = (15 + Math.random() * 15) + "px";
+
+    heartsContainer.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>

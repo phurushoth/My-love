@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>With Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    /* NEW BACKGROUND - Soft romantic gradient that matches pink/red heart tones */
+    background: linear-gradient(135deg, #2c1a2e 0%, #4a2a4a 25%, #6b3e5c 50%, #4a2a4a 75%, #2c1a2e 100%);
+    background-attachment: fixed;
+    font-family:"Dancing Script", cursive;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+}
+
+/* Subtle animated gradient overlay for depth */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 40%, rgba(255,105,180,0.15) 0%, rgba(255,155,216,0.1) 50%, transparent 80%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floating hearts background effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 15% 30%, rgba(255,105,180,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatHeartsBg 20s linear infinite;
+}
+
+@keyframes floatHeartsBg {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 80px 80px;
+    }
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    padding:20px;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Touch message - updated to match theme */
+.start-screen{
+    position:fixed;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%) translateZ(0);
+    font-size:22px;
+    color:#ffc812;
+    animation:pulse 1.5s infinite;
+    z-index:999;
+    cursor:pointer;
+    text-shadow: 0 0 15px rgba(255,105,180,0.8);
+    white-space: nowrap;
+    background: rgba(75, 45, 75, 0.5);
+    padding: 10px 25px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,105,180,0.4);
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+@keyframes pulse{
+    0%{opacity:0.6; transform:translateX(-50%) scale(1);}
+    50%{opacity:1; transform:translateX(-50%) scale(1.05); text-shadow: 0 0 25px #ff69b4;}
+    100%{opacity:0.6; transform:translateX(-50%) scale(1);}
+}
+
+/* Letter Animation - enhanced for new background */
+.letter{
+    font-size:clamp(60px,10vw,110px);
+    color:#ffcf10;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0) translateZ(0);
+    opacity:0;
+    animation:zoomLetter 1.2s ease forwards;
+    text-shadow: 0 0 30px rgba(255,105,180,0.8), 0 0 10px rgba(255,105,180,0.5);
+    will-change: transform, opacity;
+    font-weight: bold;
+}
+
+@keyframes zoomLetter{
+    0%{opacity:0; transform:translate(-50%,-50%) scale(0) translateZ(0);}
+    50%{opacity:1; transform:translate(-50%,-50%) scale(1.3) translateZ(0);}
+    100%{opacity:1; transform:translate(-50%,-50%) scale(1) translateZ(0);}
+}
+
+/* EMOTIONAL ANIMATION FOR INDIVIDUAL HEART */
+.emotional-heart-container {
+    position: relative;
+    display: inline-block;
+    animation: heartContainerEntrance 1.5s ease forwards;
+}
+
+.emotional-heart {
+    color: #ff5c9e;
+    display: inline-block;
+    font-size: 1.2em;
+    animation: emotionalHeartBeat 1.5s ease forwards;
+    filter: drop-shadow(0 0 15px rgba(255,92,158,0.9));
+    position: relative;
+    z-index: 2;
+    transform: translateZ(0);
+}
+
+.emotional-heart-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,92,158,0.8) 0%, rgba(255,105,180,0.5) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: emotionalHeartGlow 1.5s ease forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.emotional-floating-heart {
+    position: absolute;
+    color: #ff9bd8;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.emotional-fh1 {
+    top: -15px;
+    left: -5px;
+    animation: emotionalFloat1 1.5s ease forwards;
+}
+
+.emotional-fh2 {
+    top: -10px;
+    right: -5px;
+    animation: emotionalFloat2 1.5s ease forwards;
+}
+
+.emotional-fh3 {
+    bottom: -10px;
+    left: 0px;
+    animation: emotionalFloat3 1.5s ease forwards;
+}
+
+@keyframes emotionalHeartBeat {
+    0% {
+        transform: scale(0.2) rotate(-10deg) translateZ(0);
+        filter: drop-shadow(0 0 5px rgba(255,92,158,0.3));
+    }
+    25% {
+        transform: scale(1.8) rotate(8deg) translateZ(0);
+        filter: drop-shadow(0 0 35px rgba(255,92,158,1));
+    }
+    50% {
+        transform: scale(1.3) rotate(-5deg) translateZ(0);
+        filter: drop-shadow(0 0 45px rgba(255,92,158,1));
+    }
+    75% {
+        transform: scale(1.5) rotate(3deg) translateZ(0);
+        filter: drop-shadow(0 0 40px rgba(255,92,158,1));
+    }
+    100% {
+        transform: scale(1) rotate(0deg) translateZ(0);
+        filter: drop-shadow(0 0 20px rgba(255,92,158,0.7));
+    }
+}
+
+@keyframes emotionalHeartGlow {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    25% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.5;
+    }
+    75% {
+        transform: translate(-50%, -50%) scale(1.8);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes emotionalFloat1 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(-10px, -15px) scale(1.1) rotate(-30deg);
+    }
+    40% {
+        opacity: 0.8;
+        transform: translate(-18px, -25px) scale(1) rotate(-60deg);
+    }
+    60% {
+        opacity: 0.5;
+        transform: translate(-25px, -35px) scale(0.8) rotate(-90deg);
+    }
+    80% {
+        opacity: 0.2;
+        transform: translate(-32px, -45px) scale(0.6) rotate(-120deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-40px, -55px) scale(0.4) rotate(-150deg);
+    }
+}
+
+@keyframes emotionalFloat2 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(10px, -12px) scale(1.1) rotate(30deg);
+    }
+    40% {
+        opacity: 0.8;
+        transform: translate(18px, -22px) scale(1) rotate(60deg);
+    }
+    60% {
+        opacity: 0.5;
+        transform: translate(25px, -32px) scale(0.8) rotate(90deg);
+    }
+    80% {
+        opacity: 0.2;
+        transform: translate(32px, -42px) scale(0.6) rotate(120deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(40px, -52px) scale(0.4) rotate(150deg);
+    }
+}
+
+@keyframes emotionalFloat3 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    20% {
+        opacity: 0.8;
+        transform: translate(-5px, 10px) scale(1) rotate(-20deg);
+    }
+    40% {
+        opacity: 0.6;
+        transform: translate(-10px, 18px) scale(0.9) rotate(-40deg);
+    }
+    60% {
+        opacity: 0.4;
+        transform: translate(-15px, 26px) scale(0.7) rotate(-60deg);
+    }
+    80% {
+        opacity: 0.2;
+        transform: translate(-20px, 34px) scale(0.5) rotate(-80deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-25px, 42px) scale(0.3) rotate(-100deg);
+    }
+}
+
+/* EMOTIONAL ANIMATION FOR INDIVIDUAL NAMES */
+.emotional-name {
+    font-size: clamp(32px, 6vw, 60px);
+    color: #ff99cc;
+    white-space: nowrap;
+    animation: emotionalNameEntrance 2.2s ease forwards;
+    text-shadow: 0 0 20px rgba(255,105,180,0.7), 0 0 5px rgba(255,105,180,0.3);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform, opacity, text-shadow;
+    position: relative;
+    display: inline-block;
+    font-weight: 600;
+}
+
+@keyframes emotionalNameEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(30px) translateZ(0);
+        text-shadow: 0 0 30px #ff69b4;
+        filter: blur(5px);
+    }
+    20% {
+        opacity: 0.8;
+        transform: scale(1.4) translateY(-10px) translateZ(0);
+        text-shadow: 0 0 50px #ff5c9e;
+        filter: blur(0);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.2) translateY(5px) translateZ(0);
+        text-shadow: 0 0 60px #ff69b4;
+    }
+    60% {
+        transform: scale(1.3) translateY(-3px) translateZ(0);
+        text-shadow: 0 0 55px #ff5c9e;
+    }
+    80% {
+        transform: scale(1.1) translateY(1px) translateZ(0);
+        text-shadow: 0 0 45px #ff69b4;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) translateZ(0);
+        text-shadow: 0 0 20px rgba(255,105,180,0.7);
+    }
+}
+
+/* Name sparkles */
+.name-sparkle {
+    position: absolute;
+    font-size: 16px;
+    opacity: 0;
+    pointer-events: none;
+    animation: nameSparkle 2.2s ease forwards;
+}
+
+.name-sparkle-left {
+    left: -20px;
+    top: -10px;
+    animation: nameSparkleLeft 2.2s ease forwards;
+}
+
+.name-sparkle-right {
+    right: -20px;
+    bottom: -10px;
+    animation: nameSparkleRight 2.2s ease forwards;
+}
+
+@keyframes nameSparkleLeft {
+    0% {
+        opacity: 0;
+        transform: translate(10px, -5px) scale(0) rotate(0deg);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(-5px, -15px) scale(1.2) rotate(-30deg);
+    }
+    60% {
+        opacity: 0.6;
+        transform: translate(-15px, -25px) scale(1) rotate(-60deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-25px, -35px) scale(0.5) rotate(-90deg);
+    }
+}
+
+@keyframes nameSparkleRight {
+    0% {
+        opacity: 0;
+        transform: translate(-10px, 5px) scale(0) rotate(0deg);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(5px, 15px) scale(1.2) rotate(30deg);
+    }
+    60% {
+        opacity: 0.6;
+        transform: translate(15px, 25px) scale(1) rotate(60deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(25px, 35px) scale(0.5) rotate(90deg);
+    }
+}
+
+/* Full name - SMOOTH ZOOMING WITH FADE OUT */
+.fullname{
+    font-size:clamp(32px,6vw,60px);
+    color:#ff99cc;
+    white-space:nowrap;
+    animation:superZoomFade 2.2s ease forwards;
+    text-shadow: 0 0 20px rgba(255,105,180,0.7);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+}
+
+@keyframes superZoomFade{
+    0%{
+        opacity:0;
+        transform:scale(0.2) translateZ(0);
+    }
+    30%{
+        opacity:1;
+        transform:scale(1.8) translateZ(0);
+    }
+    60%{
+        opacity:1;
+        transform:scale(1) translateZ(0);
+    }
+    80%{
+        opacity:0.8;
+        transform:scale(0.98) translateZ(0);
+    }
+    100%{
+        opacity:0;
+        transform:scale(1) translateZ(0);
+    }
+}
+
+/* FANTASTIC ANIMATION FOR COMBINED NAMES */
+.fantastic-name {
+    font-size: clamp(32px, 6vw, 60px);
+    color: #ffd504;
+    white-space: nowrap;
+    text-shadow: 0 0 20px rgba(255,105,180,0.8), 0 0 10px rgba(255,105,180,0.4);
+    animation: fantasticEntrance 2.5s ease forwards;
+    display: inline-block;
+    position: relative;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform, opacity, text-shadow;
+    font-weight: 600;
+}
+
+@keyframes fantasticEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) translateZ(0);
+        text-shadow: 0 0 40px #ff69b4;
+    }
+    20% {
+        opacity: 1;
+        transform: scale(1.2) translateZ(0);
+        text-shadow: 0 0 50px #ff5c9e;
+    }
+    40% {
+        transform: scale(1.1) translateZ(0);
+        text-shadow: 0 0 45px #ff69b4;
+    }
+    60% {
+        transform: scale(1.15) translateZ(0);
+        text-shadow: 0 0 55px #ff5c9e;
+    }
+    80% {
+        transform: scale(1.05) translateZ(0);
+        text-shadow: 0 0 40px #ff69b4;
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+        text-shadow: 0 0 20px rgba(255,105,180,0.8);
+    }
+}
+
+/* SPECTACULAR HEART ANIMATION */
+.heart-container {
+    display: inline-block;
+    position: relative;
+    margin: 0 5px;
+}
+
+.fantastic-heart {
+    color: #ff6ca6;
+    display: inline-block;
+    font-size: 1.2em;
+    animation: heartSpectacular 2.5s ease forwards, continuousBeat 1.5s infinite 2.5s;
+    filter: drop-shadow(0 0 15px rgba(255,108,166,0.9));
+    position: relative;
+    z-index: 2;
+    transform: translateZ(0);
+    will-change: transform, filter;
+}
+
+.heart-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,108,166,0.9) 0%, rgba(255,105,180,0.6) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: heartGlow 2.5s ease forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    color: #ffb3df;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.floating-heart1 {
+    top: -20px;
+    left: -10px;
+    animation: floatHeart1 2.5s ease forwards;
+}
+
+.floating-heart2 {
+    top: -15px;
+    right: -10px;
+    animation: floatHeart2 2.5s ease forwards;
+}
+
+.floating-heart3 {
+    bottom: -15px;
+    left: 5px;
+    animation: floatHeart3 2.5s ease forwards;
+}
+
+.floating-heart4 {
+    bottom: -20px;
+    right: 0px;
+    animation: floatHeart4 2.5s ease forwards;
+}
+
+@keyframes heartSpectacular {
+    0% {
+        transform: scale(0.2) rotate(-15deg) translateZ(0);
+        filter: drop-shadow(0 0 5px rgba(255,108,166,0.3));
+    }
+    20% {
+        transform: scale(2.2) rotate(15deg) translateZ(0);
+        filter: drop-shadow(0 0 35px rgba(255,108,166,1));
+    }
+    40% {
+        transform: scale(1.6) rotate(-10deg) translateZ(0);
+        filter: drop-shadow(0 0 45px rgba(255,108,166,1));
+    }
+    60% {
+        transform: scale(1.9) rotate(8deg) translateZ(0);
+        filter: drop-shadow(0 0 55px rgba(255,108,166,1)) brightness(1.2);
+    }
+    80% {
+        transform: scale(1.3) rotate(-5deg) translateZ(0);
+        filter: drop-shadow(0 0 35px rgba(255,108,166,0.9));
+    }
+    100% {
+        transform: scale(1) rotate(0deg) translateZ(0);
+        filter: drop-shadow(0 0 20px rgba(255,108,166,0.7));
+    }
+}
+
+@keyframes heartGlow {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    20% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0.8;
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0.6;
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(2.2);
+        opacity: 0.7;
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes floatHeart1 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-15px, -25px) scale(1.2) rotate(-45deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-25px, -40px) scale(1) rotate(-90deg);
+    }
+    75% {
+        opacity: 0.4;
+        transform: translate(-35px, -55px) scale(0.8) rotate(-135deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-45px, -70px) scale(0.5) rotate(-180deg);
+    }
+}
+
+@keyframes floatHeart2 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(15px, -20px) scale(1.1) rotate(45deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(25px, -35px) scale(0.9) rotate(90deg);
+    }
+    75% {
+        opacity: 0.4;
+        transform: translate(35px, -50px) scale(0.7) rotate(135deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(45px, -65px) scale(0.4) rotate(180deg);
+    }
+}
+
+@keyframes floatHeart3 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-10px, 20px) scale(1.1) rotate(30deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(-20px, 35px) scale(0.9) rotate(60deg);
+    }
+    75% {
+        opacity: 0.4;
+        transform: translate(-30px, 50px) scale(0.7) rotate(90deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-40px, 65px) scale(0.4) rotate(120deg);
+    }
+}
+
+@keyframes floatHeart4 {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0) rotate(0deg);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(10px, 15px) scale(1.2) rotate(-30deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translate(20px, 30px) scale(1) rotate(-60deg);
+    }
+    75% {
+        opacity: 0.4;
+        transform: translate(30px, 45px) scale(0.8) rotate(-90deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(40px, 60px) scale(0.5) rotate(-120deg);
+    }
+}
+
+@keyframes continuousBeat {
+    0% {
+        transform: scale(1) translateZ(0);
+        filter: drop-shadow(0 0 12px rgba(255,108,166,0.7));
+    }
+    50% {
+        transform: scale(1.2) translateZ(0);
+        filter: drop-shadow(0 0 25px rgba(255,108,166,1));
+    }
+    100% {
+        transform: scale(1) translateZ(0);
+        filter: drop-shadow(0 0 12px rgba(255,108,166,0.7));
+    }
+}
+
+/* Final Section - Enhanced for new background */
+.final-section{
+    display:none;
+    position:relative;
+    z-index:10;
+}
+
+.fade-item{
+    opacity:0;
+    transform:translateY(20px) translateZ(0);
+    animation:softFade 1.5s ease forwards;
+}
+
+@keyframes softFade{
+    to{
+        opacity:1;
+        transform:translateY(0) translateZ(0);
+    }
+}
+
+.fade1{animation-delay:0.5s;}
+.fade2{animation-delay:2.5s;}
+.fade3{animation-delay:4.5s;}
+.fade4{animation-delay:6.5s;}
+
+.pair-text{
+    margin-top:20px;
+    font-size:clamp(18px,3vw,26px);
+    color:#ffc2e8;
+    text-shadow: 0 0 15px rgba(255,105,180,0.5);
+    font-weight: 500;
+}
+
+/* Teddy image styling */
+.teddy-container {
+    margin: 15px 0 20px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.teddy{
+    width: 100px;
+    height: auto;
+    animation:float 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(255,105,180,0.6));
+    border-radius: 8px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.1);
+    padding: 5px;
+    transform: translateZ(0);
+}
+
+@keyframes float{
+    0%{transform:translateY(0) translateZ(0);}
+    50%{transform:translateY(-12px) translateZ(0);}
+    100%{transform:translateY(0) translateZ(0);}
+}
+
+.next-btn{
+    margin-top:20px;
+}
+
+.next-btn button{
+    padding:12px 35px;
+    border:none;
+    border-radius:30px;
+    font-size:22px;
+    background: linear-gradient(135deg, #ff7bc0, #ff5c9e);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-family:"Dancing Script", cursive;
+    box-shadow:0 5px 20px rgba(255,105,180,0.5);
+    border:1px solid rgba(255,255,255,0.3);
+    transform: translateZ(0);
+    -webkit-tap-highlight-color: transparent;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.next-btn button:hover{
+    transform:scale(1.1) translateZ(0);
+    box-shadow:0 8px 30px rgba(255,105,180,0.8);
+}
+
+.next-btn button:active {
+    transform: scale(0.95) translateZ(0);
+}
+
+/* Mobile audio control */
+.mobile-audio-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,105,180,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    transform: translateZ(0);
+    color: #ffb3df;
+}
+
+.mobile-audio-control.visible {
+    opacity: 1;
+}
+
+.audio-error {
+    position: fixed;
+    bottom: 80px; /* 🔥 moved from center to bottom */
+    left: 50%;
+    transform: translateX(-50%) translateZ(0);
+    background: rgba(75,45,75,0.9);
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    color: #ffb3df;
+    display: none;
+    z-index: 2000;
+    border: 1px solid rgba(255,105,180,0.5);
+    white-space: nowrap;
+    animation: fadeInOutBottom 2s ease forwards;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container"></div>
+
+<div id="startScreen" class="start-screen">
+❤️ Touch Anywhere ❤️
+</div>
+
+<!-- Mobile Audio Control -->
+<div id="audioControl" class="mobile-audio-control">🔊</div>
+
+<!-- Audio error message -->
+<div id="audioError" class="audio-error">🎵 Tap Again To Start Music</div>
+
+<audio id="bgm" loop preload="auto" playsinline>
+<source src="audio/first sight bgm.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    
+const container = document.getElementById("container");
+const bgm = document.getElementById("bgm");
+const startScreen = document.getElementById("startScreen");
+const audioError = document.getElementById("audioError");
+const audioControl = document.getElementById("audioControl");
+
+// Flags
+let audioStarted = false;
+let animationStarted = false;
+let touchProcessed = false;
+let userInteracted = false;
+
+// Set audio properties
+bgm.volume = 0.5;
+bgm.currentTime = 1;
+
+// MOBILE AUDIO FIX
+function initMobileAudio() {
+    userInteracted = true;
+    audioControl.classList.add('visible');
+    
+    bgm.muted = true;
+    const mutePlayPromise = bgm.play();
+    
+    if (mutePlayPromise !== undefined) {
+        mutePlayPromise
+            .then(() => {
+                console.log("Audio started (muted)");
+                setTimeout(() => {
+                    bgm.muted = false;
+                    audioStarted = true;
+                    audioControl.textContent = '🔊';
+                    audioError.style.display = 'none';
+                }, 100);
+            })
+            .catch(error => {
+                console.log("Mobile audio needs direct interaction:", error);
+                audioError.style.display = 'block';
+                setTimeout(() => {
+                    audioError.style.display = 'none';
+                }, 2000);
+                
+                const retryAudio = function() {
+                    bgm.muted = false;
+                    bgm.play()
+                        .then(() => {
+                            audioStarted = true;
+                            audioControl.textContent = '🔊';
+                        })
+                        .catch(e => console.log("Retry failed:", e));
+                };
+                
+                document.body.addEventListener('click', retryAudio, { once: true });
+            });
+    }
+}
+
+// Toggle audio on/off
+audioControl.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (bgm.paused) {
+        bgm.play().then(() => {
+            audioControl.textContent = '🔊';
+        });
+    } else {
+        bgm.pause();
+        audioControl.textContent = '🔈';
+    }
+});
+
+// Start everything on touch
+function startEverything(event) {
+    if (touchProcessed) return;
+    touchProcessed = true;
+    
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    
+    if (startScreen) {
+        startScreen.style.opacity = '0';
+        setTimeout(() => {
+            startScreen.style.display = 'none';
+        }, 300);
+    }
+    
+    initMobileAudio();
+    
+    if (!animationStarted) {
+        animationStarted = true;
+        setTimeout(() => {
+            startAnimation();
+        }, 100);
+    }
+    
+    document.removeEventListener("touchstart", startEverything);
+    document.removeEventListener("touchend", startEverything);
+    document.removeEventListener("click", startEverything);
+}
+
+document.addEventListener("touchstart", startEverything, { passive: false });
+document.addEventListener("touchend", startEverything, { passive: false });
+document.addEventListener("click", startEverything);
+
+bgm.load();
+
+document.body.addEventListener('touchstart', function prepareAudio() {
+    bgm.load();
+    document.body.removeEventListener('touchstart', prepareAudio);
+}, { once: true });
+
+/* ANIMATION FUNCTION - COMPLETE EMOTIONAL JOURNEY */
+function startAnimation(){
+    let time = 0;
+
+    function showLetter(letter, delay){
+        setTimeout(()=>{
+            const span=document.createElement("div");
+            span.className="letter";
+            span.textContent=letter;
+            container.appendChild(span);
+
+            setTimeout(()=>{ span.remove(); },900);
+        },delay);
+    }
+
+    // PART 1: KIRUTHIGA - Letters appear
+    const first=["K","I","R","U","T","H","I","G","A"];
+    first.forEach(l=>{
+        showLetter(l,time);
+        time+=700;
+    });
+
+    // PART 2: KIRUTHIGA - Emotional name entrance
+    setTimeout(()=>{
+        container.innerHTML=`
+            <div class="emotional-name">
+                Kiruthiga
+                <span class="name-sparkle name-sparkle-left">✨</span>
+                <span class="name-sparkle name-sparkle-right">✨</span>
+            </div>
+        `;
+        
+        setTimeout(() => {
+            if (container.innerHTML.includes('emotional-name')) {
+                container.innerHTML = "";
+            }
+        }, 2200);
+    },time);
+
+    time+=2200;
+
+    // PART 3: EMOTIONAL HEART - Spectacular heart animation
+    setTimeout(()=>{
+        container.innerHTML=`
+            <div class="emotional-heart-container">
+                <span class="emotional-heart">❤️</span>
+                <span class="emotional-heart-glow"></span>
+                <span class="emotional-floating-heart emotional-fh1">❤️</span>
+                <span class="emotional-floating-heart emotional-fh2">❤️</span>
+                <span class="emotional-floating-heart emotional-fh3">❤️</span>
+            </div>
+        `;
+    },time);
+
+    time+=1500;
+
+    setTimeout(()=>{container.innerHTML="";},time);
+
+    time+=800;
+
+    // PART 4: PHUSHOTH - Letters appear
+    const second=["P","H","U","S","H","O","T","H"];
+    second.forEach(l=>{
+        showLetter(l,time);
+        time+=700;
+    });
+
+    // PART 5: PHUSHOTH - Emotional name entrance
+    setTimeout(()=>{
+        container.innerHTML=`
+            <div class="emotional-name">
+                Phushoth
+                <span class="name-sparkle name-sparkle-left">✨</span>
+                <span class="name-sparkle name-sparkle-right">✨</span>
+            </div>
+        `;
+        
+        setTimeout(() => {
+            if (container.innerHTML.includes('emotional-name')) {
+                container.innerHTML = "";
+            }
+        }, 2200);
+    },time);
+
+    time+=2200;
+
+    setTimeout(()=>{container.innerHTML="";},time);
+
+    time+=1000;
+
+    // PART 6: GRAND FINALE - Kiruthiga ❤️ Phushoth with spectacular heart
+    setTimeout(()=>{
+        container.innerHTML=`
+        <div class="final-section" style="display:block;">
+            <div class="fade-item fade1">
+                <div class="fantastic-name">
+                    Kiruthiga 
+                    <span class="heart-container">
+                        <span class="fantastic-heart">❤️</span>
+                        <span class="heart-glow"></span>
+                        <span class="floating-heart floating-heart1">❤️</span>
+                        <span class="floating-heart floating-heart2">❤️</span>
+                        <span class="floating-heart floating-heart3">❤️</span>
+                        <span class="floating-heart floating-heart4">❤️</span>
+                    </span>
+                    Phushoth
+                </div>
+            </div>
+            <div class="pair-text fade-item fade2">
+                I Sure This Will Be A Good Pair !
+            </div>
+            <div class="pair-text fade-item fade3">
+                The Love Of My Life...
+            </div>
+            <div class="teddy-container fade-item fade3">
+                <img src="images/teddy.webp" class="teddy" alt="Teddy Bear ❤️" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23b97c5c\' rx=\'8\'/%3E%3Ccircle cx=\'30\' cy=\'35\' r=\'10\' fill=\'%239c5f3f\'/%3E%3Ccircle cx=\'70\' cy=\'35\' r=\'10\' fill=\'%239c5f3f\'/%3E%3Ccircle cx=\'35\' cy=\'30\' r=\'3\' fill=\'black\'/%3E%3Ccircle cx=\'65\' cy=\'30\' r=\'3\' fill=\'black\'/%3E%3Ccircle cx=\'50\' cy=\'55\' r=\'8\' fill=\'%239c5f3f\'/%3E%3Ccircle cx=\'40\' cy=\'60\' r=\'4\' fill=\'%23ff69b4\'/%3E%3Ccircle cx=\'60\' cy=\'60\' r=\'4\' fill=\'%23ff69b4\'/%3E%3C/svg%3E'">
+            </div>
+            <div class="next-btn fade-item fade4">
+                <button onclick="location.href='proposal.html'">
+                    🌹 Next ➜
+                </button>
+            </div>
+        </div>
+        `;
+    },time);
+}
+
+});
+</script>
+
+</body>
+</html>

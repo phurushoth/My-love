@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>for you · hearts & next step</title>
+
+    <!-- Google Fonts: elegant serif + modern sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 40% 40%, #ecddf5, #d3b8e3, #b794cc);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            position: relative;
+            color: #fdeef7;
+            overflow-x: hidden;
+        }
+
+        /* ===== RAINING HEARTS ===== */
+        .rain-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .rain-heart {
+            position: absolute;
+            color: rgba(255, 140, 200, 0.5);
+            font-size: 24px;
+            user-select: none;
+            animation: rainDown linear infinite;
+            text-shadow: 0 0 15px rgba(255, 80, 170, 0.6);
+            will-change: transform;
+        }
+
+        @keyframes rainDown {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) translateX(25px) rotate(300deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== START PROMPT ===== */
+        .start-prompt-small {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(30, 12, 24, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 200, 220, 0.4);
+            color: rgba(255, 230, 245, 0.95);
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-size: clamp(18px, 5vw, 26px);
+            font-weight: 500;
+            letter-spacing: 1px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 0 1px rgba(255, 180, 200, 0.3);
+            white-space: nowrap;
+            z-index: 1000;
+            cursor: pointer;
+            transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.3s ease;
+            opacity: 1;
+            visibility: visible;
+            font-family: 'Playfair Display', serif;
+            pointer-events: auto;
+        }
+        
+        .start-prompt-small:active {
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+
+        .start-prompt-small.fade-out {
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        /* ===== MAIN CONTENT - REDUCED SIZE FOR DESKTOP ===== */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1.8s ease-in;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        /* Desktop: smaller container */
+        @media (min-width: 1024px) {
+            .main-content {
+                max-width: 580px;
+                transform: scale(0.92);
+                transform-origin: center;
+            }
+        }
+        
+        /* Tablet and below: normal size */
+        @media (max-width: 1023px) {
+            .main-content {
+                max-width: 700px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .main-content {
+                max-width: 100%;
+            }
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .card {
+            width: 100%;
+            background: rgba(22, 12, 20, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 28px 22px 28px 22px;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 200, 220, 0.2);
+        }
+        
+        /* Desktop specific card adjustments */
+        @media (min-width: 1024px) {
+            .card {
+                padding: 22px 20px 22px 20px;
+                border-radius: 42px;
+            }
+        }
+
+        .greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 8vw, 54px);
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(135deg, #ffc0e0, #ffa5d0, #ffb8d5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 15px #ff87b9);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .frame {
+            border-radius: 32px;
+            overflow: hidden;
+            margin: 20px 0 14px;
+            box-shadow: 0 20px 35px -8px #240e1e;
+            border: none;
+            background: #1f0f19;
+        }
+        
+        @media (min-width: 1024px) {
+            .frame {
+                border-radius: 28px;
+                margin: 16px 0 12px;
+            }
+        }
+        
+        .frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-message {
+            padding: 20px 18px 24px;
+            background: rgba(18, 8, 15, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        
+        @media (min-width: 1024px) {
+            .image-message {
+                padding: 16px 16px 20px;
+            }
+        }
+        
+        .message-content {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(16px, 4vw, 25px);
+            font-weight: 500;
+            color: #ffecf2;
+            line-height: 1.5;
+            text-align: center;
+            background: rgba(45, 20, 35, 0.5);
+            padding: 20px 14px;
+            border-radius: 28px;
+            backdrop-filter: blur(3px);
+            border: none;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 5px #2a0e1c;
+        }
+        
+        @media (min-width: 1024px) {
+            .message-content {
+                padding: 16px 12px;
+                font-size: 18px;
+                border-radius: 24px;
+            }
+        }
+        
+        .message-content .pop {
+            color: #ffb7da;
+            font-weight: 700;
+            background: linear-gradient(145deg, #ffd0e6, #ffbfdc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.1em;
+        }
+        
+        .promise-signature {
+            font-size: clamp(14px, 3.5vw, 22px);
+            color: #ffc1d6;
+            text-align: right;
+            margin-top: 14px;
+            font-style: italic;
+            text-shadow: 0 0 8px #ff80b0;
+        }
+        
+        @media (min-width: 1024px) {
+            .promise-signature {
+                margin-top: 10px;
+                font-size: 16px;
+            }
+        }
+
+        .proposal-card {
+            background: rgba(30, 15, 25, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 6px 12px;
+            margin: 6px auto 3px;
+            text-align: center;
+            border: none;
+            box-shadow: 0 4px 12px #ff60a050;
+            max-width: 260px;
+            width: fit-content;
+        }
+        
+        @media (min-width: 1024px) {
+            .proposal-card {
+                max-width: 240px;
+                padding: 5px 10px;
+            }
+        }
+        
+        .proposal-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(17px, 3.8vw, 24px);
+            font-weight: 600;
+            color: #ffd9ec;
+            line-height: 1.2;
+            text-shadow: 0 0 5px #ff90b0;
+            margin: 0;
+        }
+        
+        .proposal-card h2 span {
+            display: block;
+            font-size: clamp(26px, 6.5vw, 42px);
+            background: linear-gradient(135deg, #ffbedd, #ffa6cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 2px 5px #ff88b8);
+            line-height: 1;
+        }
+        
+        @media (min-width: 1024px) {
+            .proposal-card h2 span {
+                font-size: 36px;
+            }
+        }
+
+        .outside-button {
+            position: relative;
+            z-index: 15;
+            margin-top: 12px;
+            margin-bottom: 10px;
+            text-align: center;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        @media (min-width: 1024px) {
+            .outside-button {
+                margin-top: 8px;
+                margin-bottom: 6px;
+            }
+        }
+        
+        .arrow-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #b95b8d, #d47aa8);
+            border: none;
+            border-radius: 60px;
+            width: 70px;
+            height: 70px;
+            font-size: 42px;
+            color: #fff0f7;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(200, 80, 130, 0.6);
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        @media (min-width: 1024px) {
+            .arrow-button {
+                width: 60px;
+                height: 60px;
+                font-size: 36px;
+            }
+        }
+        
+        .arrow-button:hover {
+            transform: scale(1.07) rotate(5deg);
+            background: linear-gradient(135deg, #d47aa8, #e896ba);
+            box-shadow: 0 14px 30px #ff7bb0;
+        }
+        
+        .arrow-button:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 500px) {
+            .card { padding: 18px 14px 18px; }
+            .proposal-card { padding: 4px 8px; }
+            .arrow-button { width: 60px; height: 60px; font-size: 36px; }
+        }
+        
+        /* Audio element hidden but accessible */
+        #bgm { 
+            display: none; 
+        }
+        
+        /* Touch optimization */
+        .arrow-button, .start-prompt-small {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Loading state */
+        .audio-ready {
+            /* silent class for debugging */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- RAINING HEARTS -->
+    <div class="rain-hearts" id="rainHearts"></div>
+
+    <!-- AUDIO - FIXED FOR MOBILE: multiple attributes for best compatibility -->
+    <audio id="bgm" loop preload="auto" playsinline webkit-playsinline x-webkit-airplay="allow">
+        <source src="audio/aneganlove.mp3" type="audio/mpeg">
+        <source src="audio/aneganlove.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- SMALL TAP BUTTON - ENHANCED VISUAL -->
+    <div id="startPrompt" class="start-prompt-small">✨ tap to begin ✨</div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+        <div class="card">
+            <div class="greeting">my love..</div>
+
+            <div class="frame">
+                <img src="images/iyer2.jpeg" alt="precious" width="600" height="auto" loading="eager">
+                <div class="image-message">
+                    <div class="message-content">
+                        <span class="pop">You're The Bestest...❤️</span><br>
+                        Calmest, Sweetest, Most Beautiful Girl In The World.<br>
+                        I'm Not The Richest, Not The Most Handsome But I Am The Most Honest & Respectful.<br>
+                        I can achieve anything if you are in my life❤️<br>
+                        <span style="display:inline-block; margin-top:8px;">My Priority is Your Laugh & Happiness. Other Than Nothing Else.</span>
+                    </div>
+                    <div class="promise-signature">— My Heartfelt Promise ...❤️‍🩹</div>
+                </div>
+            </div>
+
+            <div class="proposal-card">
+                <h2>
+                    Will You Marry
+                    <span>Me ?</span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="outside-button">
+            <a href="withlove4.html" class="arrow-button" aria-label="Next page">-></a>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+            
+            // =====================================================
+            // COMPLETE AUDIO FIX FOR MOBILE & RESPONSIVE
+            // =====================================================
+            
+            const bgm = document.getElementById('bgm');
+            const startPrompt = document.getElementById('startPrompt');
+            const mainContent = document.getElementById('mainContent');
+            
+            // Set volume to pleasant level
+            if (bgm) {
+                bgm.volume = 0.4;
+                bgm.loop = true;
+                
+                // Force load audio metadata
+                bgm.load();
+            }
+            
+            let audioPlaying = false;
+            let experienceStarted = false;
+            let playAttempts = 0;
+            
+            // CRITICAL FIX: Create a silent Web Audio context for iOS (unlocks audio on mobile)
+            // This technique forces the mobile browser to allow audio playback
+            let audioContext = null;
+            
+            function unlockAudioContext() {
+                // For iOS and some Android browsers, creating and resuming an AudioContext
+                // helps unlock audio playback
+                if (window.AudioContext || window.webkitAudioContext) {
+                    try {
+                        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        // Create silent buffer and play to unlock
+                        const silentBuffer = audioContext.createBuffer(1, 1, 22050);
+                        const silentSource = audioContext.createBufferSource();
+                        silentSource.buffer = silentBuffer;
+                        silentSource.connect(audioContext.destination);
+                        silentSource.start(0);
+                        // Resume context after short delay
+                        if (audioContext.state === 'suspended') {
+                            audioContext.resume();
+                        }
+                        console.log('🔊 AudioContext unlocked for mobile');
+                    } catch(e) {
+                        console.log('AudioContext not supported or error:', e);
+                    }
+                }
+            }
+            
+            // Enhanced play function with retry logic
+            function playAudio() {
+                if (!bgm) return Promise.reject('No audio element');
+                if (audioPlaying) return Promise.resolve(true);
+                
+                // Reset if ended
+                if (bgm.ended) {
+                    bgm.currentTime = 0;
+                }
+                
+                // Resume AudioContext if exists
+                if (audioContext && audioContext.state === 'suspended') {
+                    audioContext.resume().catch(e => console.log('ctx resume err', e));
+                }
+                
+                const playPromise = bgm.play();
+                
+                if (playPromise !== undefined) {
+                    return playPromise.then(() => {
+                        audioPlaying = true;
+                        console.log('✅ Audio playing successfully');
+                        return true;
+                    }).catch(err => {
+                        console.warn('Audio play failed (attempt ' + playAttempts + '):', err.name, err.message);
+                        audioPlaying = false;
+                        
+                        // Retry logic: if failed, try again after a short delay with user gesture simulation
+                        if (playAttempts < 3) {
+                            playAttempts++;
+                            setTimeout(() => {
+                                if (!audioPlaying && experienceStarted) {
+                                    bgm.play().then(() => {
+                                        audioPlaying = true;
+                                    }).catch(() => {});
+                                }
+                            }, 300);
+                        }
+                        return false;
+                    });
+                }
+                audioPlaying = true;
+                return Promise.resolve(true);
+            }
+            
+            // Force audio to start on ANY user interaction (multiple triggers)
+            function forceAudioStart() {
+                if (audioPlaying) return;
+                
+                // Multiple strategies to ensure audio plays
+                if (bgm.paused || bgm.readyState < 2) {
+                    // Reload if needed
+                    if (bgm.readyState === 0) {
+                        bgm.load();
+                    }
+                    
+                    // Unlock audio context first (crucial for iOS)
+                    unlockAudioContext();
+                    
+                    // Small delay to let context initialize
+                    setTimeout(() => {
+                        playAudio();
+                    }, 50);
+                    
+                    // Second attempt after a bit
+                    setTimeout(() => {
+                        if (!audioPlaying) {
+                            playAudio();
+                        }
+                    }, 300);
+                } else {
+                    playAudio();
+                }
+            }
+            
+            // Main experience start - triggered by tapping the prompt
+            function startExperience(e) {
+                if (experienceStarted) return;
+                
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                
+                experienceStarted = true;
+                
+                // IMMEDIATE AUDIO ATTEMPT - critical for mobile browsers
+                // This must happen synchronously within the user gesture
+                if (bgm) {
+                    // Preload if not ready
+                    if (bgm.readyState === 0) {
+                        bgm.load();
+                    }
+                    
+                    // Direct play attempt (synchronous in event handler)
+                    const directPlay = bgm.play();
+                    if (directPlay !== undefined) {
+                        directPlay.then(() => {
+                            audioPlaying = true;
+                            console.log('🎵 Audio started directly from tap gesture');
+                        }).catch(err => {
+                            console.log('Direct play blocked, using fallback');
+                            // Fallback: use force start after microtask
+                            setTimeout(() => forceAudioStart(), 100);
+                        });
+                    } else {
+                        audioPlaying = true;
+                    }
+                    
+                    // Also unlock audio context
+                    unlockAudioContext();
+                }
+                
+                // Fade out start prompt with animation
+                startPrompt.classList.add('fade-out');
+                
+                // Reveal main content after prompt starts fading
+                setTimeout(() => {
+                    mainContent.classList.add('visible');
+                }, 200);
+                
+                // Additional audio assurance for stubborn mobile browsers
+                setTimeout(() => {
+                    if (!audioPlaying && bgm && bgm.paused) {
+                        console.log('Retrying audio after content reveal');
+                        bgm.play().catch(() => {});
+                    }
+                }, 800);
+            }
+            
+            // Handle visibility changes - resume audio if it was playing
+            function handleVisibilityChange() {
+                if (!document.hidden && audioPlaying && bgm && bgm.paused) {
+                    bgm.play().catch(e => console.log('visibility resume failed', e));
+                }
+            }
+            
+            // For Android Chrome and Safari: also handle page show
+            function handlePageShow(e) {
+                if (e.persisted && audioPlaying && bgm && bgm.paused) {
+                    bgm.play().catch(() => {});
+                }
+            }
+            
+            // Handle any tap on main content after experience started to ensure audio
+            function setupPostStartAudioAssist() {
+                const mainArea = document.querySelector('.main-content');
+                if (mainArea) {
+                    const assistHandler = function() {
+                        if (experienceStarted && !audioPlaying && bgm && bgm.paused) {
+                            bgm.play().then(() => {
+                                audioPlaying = true;
+                            }).catch(() => {});
+                        }
+                    };
+                    mainArea.addEventListener('click', assistHandler);
+                    mainArea.addEventListener('touchstart', assistHandler, { passive: true });
+                }
+                
+                // Also handle arrow button specifically
+                const arrow = document.querySelector('.arrow-button');
+                if (arrow) {
+                    arrow.addEventListener('click', function(e) {
+                        if (experienceStarted && !audioPlaying && bgm && bgm.paused) {
+                            e.preventDefault();
+                            bgm.play().then(() => {
+                                audioPlaying = true;
+                                // Allow navigation after audio starts
+                                setTimeout(() => {
+                                    window.location.href = arrow.getAttribute('href');
+                                }, 100);
+                            }).catch(() => {
+                                // If audio fails still, navigate anyway
+                                window.location.href = arrow.getAttribute('href');
+                            });
+                            return false;
+                        }
+                    });
+                }
+            }
+            
+            // Event listeners for start prompt (multiple events for mobile)
+            startPrompt.addEventListener('click', startExperience);
+            startPrompt.addEventListener('touchstart', startExperience, { passive: false });
+            
+            // Fallback: if user taps anywhere else before prompt fades? but prompt is prominent
+            // Also handle iOS 'touchend' for extra reliability
+            startPrompt.addEventListener('touchend', function(e) {
+                if (!experienceStarted) {
+                    e.preventDefault();
+                    startExperience(e);
+                }
+            });
+            
+            // Visibility and page lifecycle
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            window.addEventListener('pageshow', handlePageShow);
+            
+            // Preload audio metadata on load without playing
+            window.addEventListener('load', () => {
+                // Preload audio file to reduce latency
+                if (bgm) {
+                    bgm.load();
+                    // Small preload hint
+                    console.log('Audio element ready, waiting for user tap');
+                }
+                
+                // Create raining hearts
+                createHearts();
+                
+                // Setup assist for post-start audio
+                setupPostStartAudioAssist();
+                
+                // Additional fix for mobile: ensure audio can be triggered even if first tap fails
+                // Some browsers need a "double gesture" - we handle that via fallback
+                setTimeout(() => {
+                    if (!experienceStarted) {
+                        // Just to ensure the prompt is interactive
+                        console.log('Ready for interaction');
+                    }
+                }, 100);
+            });
+            
+            // Rain hearts generator (optimized)
+            function createHearts() {
+                const container = document.getElementById('rainHearts');
+                if (!container) return;
+                
+                // Create initial hearts
+                for (let i = 0; i < 40; i++) {
+                    setTimeout(() => {
+                        addHeart(container);
+                    }, i * 50);
+                }
+                
+                // Continuous hearts
+                setInterval(() => {
+                    addHeart(container);
+                }, 600);
+            }
+            
+            function addHeart(container) {
+                const heart = document.createElement('div');
+                heart.className = 'rain-heart';
+                heart.innerHTML = '❤️';
+                
+                const size = Math.floor(Math.random() * 28 + 16);
+                const left = Math.random() * 100;
+                const duration = Math.random() * 6 + 4.5;
+                const delay = Math.random() * -10;
+                const opacity = Math.random() * 0.55 + 0.25;
+                
+                heart.style.left = left + '%';
+                heart.style.fontSize = size + 'px';
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = delay + 's';
+                heart.style.opacity = opacity;
+                heart.style.color = `rgba(255, ${140 + Math.floor(Math.random()*70)}, 190, ${opacity})`;
+                
+                container.appendChild(heart);
+                
+                // Auto remove after animation
+                setTimeout(() => {
+                    if (heart.parentNode) heart.remove();
+                }, duration * 1000 + 500);
+            }
+            
+            // Final safety: if audio fails completely on mobile, provide visual feedback (silent)
+            // but the user can still enjoy the page. The main fix is the direct synchronous play.
+            console.log('🎵 Audio fix v2 - optimized for mobile & responsive');
+        })();
+    </script>
+</body>
+</html>
